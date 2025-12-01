@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Master Plan - Employee Leaving</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== Variables ===== */
+        :root {
+          --bg-dark: #0a0e27;
+          --bg-card: #1a1f3a;
+          --bg-hover: #252b4a;
+          --text-primary: #e4e7eb;
+          --text-secondary: #9ca3af;
+          --accent-blue: #60a5fa;
+          --accent-purple: #a78bfa;
+          --accent-green: #34d399;
+          --border-color: #374151;
+          --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== Base ===== */
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: 'Vazirmatn', 'Segoe UI', sans-serif;
+          background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1f3a 100%);
+          color: var(--text-primary);
+          line-height: 1.7;
+          min-height: 100vh;
+        }
+
+        /* ===== Container ===== */
+        .presentation-container {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 2rem 1rem;
+        }
+
+        /* ===== Header ===== */
+        .main-header {
+          background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+          padding: 2.5rem 2rem;
+          border-radius: 16px;
+          margin-bottom: 2.5rem;
+          text-align: center;
+          box-shadow: var(--shadow);
+          position: sticky;
+          top: 0;
+          z-index: 100;
+        }
+
+        .main-header h1 {
+          font-size: 2.2rem;
+          margin-bottom: 0.5rem;
+          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-header .subtitle {
+          font-size: 1.1rem;
+          opacity: 0.9;
+        }
+
+        .meta-info {
+          display: flex;
+          justify-content: center;
+          gap: 2rem;
+          flex-wrap: wrap;
+          font-size: 0.9rem;
+          margin-top: 1rem;
+          opacity: 0.85;
+        }
+
+        /* ===== TOC ===== */
+        .table-of-contents {
+          background: var(--bg-card);
+          padding: 2rem;
+          border-radius: 12px;
+          margin-bottom: 2.5rem;
+          border: 1px solid var(--border-color);
+          box-shadow: var(--shadow);
+        }
+
+        .table-of-contents h2 {
+          color: var(--accent-blue);
+          margin-bottom: 1.2rem;
+          font-size: 1.5rem;
+        }
+
+        .table-of-contents ul {
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 1rem;
+        }
+
+        .table-of-contents a {
+          color: var(--text-primary);
+          text-decoration: none;
+          padding: 0.8rem 1.2rem;
+          display: block;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          border-right: 3px solid var(--accent-blue);
+          background: rgba(96, 165, 250, 0.05);
+        }
+
+        .table-of-contents a:hover {
+          background: rgba(96, 165, 250, 0.15);
+          transform: translateX(-5px);
+          border-right-color: var(--accent-purple);
+        }
+
+        /* ===== Sections ===== */
+        section {
+          background: var(--bg-card);
+          padding: 2rem;
+          border-radius: 12px;
+          border: 1px solid var(--border-color);
+          box-shadow: var(--shadow);
+          margin-bottom: 2rem;
+          scroll-margin-top: 120px;
+        }
+
+        section h2 {
+          color: var(--accent-blue);
+          margin-bottom: 1.5rem;
+          font-size: 1.7rem;
+          border-bottom: 2px solid var(--border-color);
+          padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+          color: var(--accent-purple);
+          margin: 1.5rem 0 1rem;
+          font-size: 1.3rem;
+        }
+
+        section p {
+          color: var(--text-secondary);
+          margin-bottom: 1rem;
+          line-height: 1.8;
+        }
+
+        section ul {
+          margin: 1rem 0;
+          padding-right: 1.5rem;
+          color: var(--text-secondary);
+        }
+
+        section li {
+          margin-bottom: 0.6rem;
+        }
+
+        /* ===== Info Box ===== */
+        .info-box {
+          background: rgba(96, 165, 250, 0.08);
+          border-right: 4px solid var(--accent-blue);
+          border-radius: 8px;
+          padding: 1.5rem;
+          margin: 1.5rem 0;
+        }
+
+        .info-box h3 {
+          color: var(--accent-blue);
+          margin: 0 0 1rem 0;
+          font-size: 1.2rem;
+        }
+
+        .info-box ul {
+          list-style: none;
+          padding: 0;
+        }
+
+        .info-box ul li {
+          padding-right: 1.5rem;
+          position: relative;
+        }
+
+        .info-box ul li::before {
+          content: '✓';
+          position: absolute;
+          right: 0;
+          color: var(--accent-green);
+          font-weight: bold;
+        }
+
+        /* ===== Stats ===== */
+        .stat-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+          gap: 1.2rem;
+          margin: 2rem 0;
+        }
+
+        .stat-item {
+          background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+          padding: 1.5rem;
+          border-radius: 12px;
+          text-align: center;
+          transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+          transform: translateY(-5px);
+        }
+
+        .stat-number {
+          font-size: 1.8rem;
+          font-weight: bold;
+          color: white;
+        }
+
+        .stat-label {
+          font-size: 0.9rem;
+          opacity: 0.9;
+          color: white;
+          margin-top: 0.5rem;
+        }
+
+        /* ===== Feature Cards ===== */
+        .feature-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 1.2rem;
+          margin: 2rem 0;
+        }
+
+        .feature-card {
+          background: var(--bg-hover);
+          padding: 1.5rem;
+          border-radius: 10px;
+          border-top: 3px solid var(--accent-blue);
+          transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 16px rgba(96, 165, 250, 0.2);
+        }
+
+        .feature-card h4 {
+          color: var(--accent-blue);
+          margin: 0 0 0.8rem 0;
+          font-size: 1.1rem;
+        }
+
+        .feature-card p {
+          color: var(--text-secondary);
+          margin: 0;
+        }
+
+        /* ===== Tables ===== */
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin: 1.5rem 0;
+          background: var(--bg-hover);
+          border-radius: 8px;
+          overflow: hidden;
+        }
+
+        thead {
+          background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        th {
+          padding: 1rem;
+          text-align: right;
+          font-weight: 600;
+          color: white;
+        }
+
+        td {
+          padding: 1rem;
+          border-bottom: 1px solid var(--border-color);
+          color: var(--text-secondary);
+        }
+
+        tbody tr:hover {
+          background: rgba(96, 165, 250, 0.05);
+        }
+
+        /* ===== Checklist ===== */
+        .checklist {
+          list-style: none;
+          padding: 0;
+        }
+
+        .checklist li {
+          padding: 1rem 1rem 1rem 2.5rem;
+          margin-bottom: 0.8rem;
+          background: var(--bg-hover);
+          border-radius: 8px;
+          border-right: 4px solid var(--accent-green);
+          position: relative;
+        }
+
+        .checklist li::before {
+          content: '☑';
+          position: absolute;
+          right: 1rem;
+          font-size: 1.2rem;
+          color: var(--accent-green);
+        }
+
+        /* ===== Back Button ===== */
+        .back-to-top {
+          position: fixed;
+          bottom: 30px;
+          left: 30px;
+          background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+          color: white;
+          border: none;
+          padding: 1rem 1.5rem;
+          border-radius: 50px;
+          cursor: pointer;
+          box-shadow: 0 4px 12px rgba(96, 165, 250, 0.4);
+          transition: all 0.3s ease;
+          z-index: 1000;
+        }
+
+        .back-to-top:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 6px 16px rgba(96, 165, 250, 0.6);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+          .main-header h1 { font-size: 1.6rem; }
+          .meta-info { flex-direction: column; gap: 0.5rem; }
+          section { padding: 1.5rem; }
+          .back-to-top { bottom: 20px; left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+  
+  <!-- Header -->
+  <header class="main-header">
+    <h1>📋 Test Master Plan</h1>
+    <p class="subtitle">Employee Leaving Process - Operator Roles</p>
+    <div class="meta-info">
+      <span>✍️ غزال پاکرو</span>
+      <span>📅 1404/05/16</span>
+      <span>⏱️ 2 دقیقه مطالعه</span>
+    </div>
+  </header>
+
+  <!-- TOC -->
+  <nav class="table-of-contents">
+    <h2>📑 فهرست مطالب</h2>
+    <ul>
+      <li><a href="#intro">مقدمه</a></li>
+      <li><a href="#test-items">آیتم‌های تست</a></li>
+      <li><a href="#out-of-scope">خارج از دامنه</a></li>
+      <li><a href="#approach">رویکرد</a></li>
+      <li><a href="#entry">معیارهای شروع</a></li>
+      <li><a href="#exit">معیارهای پایان</a></li>
+      <li><a href="#deliverables">خروجی‌ها</a></li>
+      <li><a href="#environment">محیط تست</a></li>
+      <li><a href="#risks">ریسک‌ها</a></li>
+      <li><a href="#approvals">تأییدیه‌ها</a></li>
+    </ul>
+  </nav>
+
+  <!-- Section 1 -->
+  <section id="intro">
+    <h2>🎯 مقدمه</h2>
+    
+    <div class="info-box">
+      <h3>کد فرآیند: CTP-1</h3>
+      <p>تست پلن فرآیند تسویه پرسنل رده‌های اپراتوری</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-number">1404/05/12</div>
+        <div class="stat-label">تاریخ تهیه</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">رده پوشش داده شده</div>
+      </div>
+    </div>
+
+    <p>این تست پلن برای بررسی کامل فرآیند تسویه رده‌های اپراتوری طراحی شده است.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h4>رده 1 - 50000939</h4>
+        <p>اپراتوری سطح یک</p>
+      </div>
+      <div class="feature-card">
+        <h4>رده 2 - 50000931</h4>
+        <p>اپراتوری سطح دو</p>
+      </div>
+      <div class="feature-card">
+        <h4>رده 3 - 50282401</h4>
+        <p>اپراتوری سطح سه</p>
+      </div>
+      <div class="feature-card">
+        <h4>رده 4 - 50000944</h4>
+        <p>اپراتوری سطح چهار</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>⚡ تفاوت‌های کلیدی</h3>
+      <ul>
+        <li>عدم الزام به اطلاع ۳۰ روزه</li>
+        <li>حذف تایید مدیر</li>
+        <li>محدودیت ثبت تکراری در ۶۰ روز</li>
+        <li>ارسال خودکار پیامک نظرسنجی</li>
+        <li>تسویه پس از نظرسنجی</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="test-items">
+    <h2>📋 آیتم‌های مورد تست</h2>
+    
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h4>ثبت استعفا</h4>
+        <p>توسط اپراتور با تاریخ امروز یا آینده</p>
+      </div>
+      <div class="feature-card">
+        <h4>جلوگیری از تکرار</h4>
+        <p>مسدود کردن استعفای مجدد در ۶۰ روز</p>
+      </div>
+      <div class="feature-card">
+        <h4>اعتبارسنجی فرم</h4>
+        <p>اجباری بودن فیلد توضیحات</p>
+      </div>
+      <div class="feature-card">
+        <h4>ارسال پیامک</h4>
+        <p>نظرسنجی ظرف ۱۵ دقیقه</p>
+      </div>
+      <div class="feature-card">
+        <h4>تکمیل نظرسنجی</h4>
+        <p>توسط فرد استعفا دهنده</p>
+      </div>
+      <div class="feature-card">
+        <h4>ثبت سند تسویه</h4>
+        <p>توسط کارگزینی</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="out-of-scope">
+    <h2>🚫 خارج از دامنه تست</h2>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>ویژگی</th>
+          <th>دلیل</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ایمیل</td>
+          <td>عدم دسترسی به SMTP</td>
+        </tr>
+        <tr>
+          <td>امنیت شبکه</td>
+          <td>SSL/Firewall خارج از Scope</td>
+        </tr>
+        <tr>
+          <td>Performance</td>
+          <td>نیاز به تست جداگانه</td>
+        </tr>
+        <tr>
+          <td>Responsive UI</td>
+          <td>فقط دسکتاپ</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4 -->
+  <section id="approach">
+    <h2>🔍 رویکرد تست</h2>
+    
+    <div class="info-box">
+      <h3>Process Testing</h3>
+      <p>تمرکز بر flow کامل از ثبت استعفا تا تسویه نهایی</p>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section id="entry">
+    <h2>✅ معیارهای شروع</h2>
+    
+    <ul class="checklist">
+      <li>دسترسی تستی به سامانه منابع انسانی</li>
+      <li>دسترسی به «کروز من» - استعفا</li>
+      <li>امکان ثبت کاربر با نقش اپراتور</li>
+      <li>امکان ثبت کاربر با نقش کارگزینی</li>
+    </ul>
+  </section>
+
+  <!-- Section 6 -->
+  <section id="exit">
+    <h2>🏁 معیارهای خروج</h2>
+    
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">رفع باگ‌های Critical</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">90%</div>
+        <div class="stat-label">اجرای تست‌کیس‌ها</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7 -->
+  <section id="deliverables">
+    <h2>📦 خروجی‌های تست</h2>
+    
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h4>📄 Test Cases</h4>
+        <p>مستند تست‌کیس‌ها</p>
+      </div>
+      <div class="feature-card">
+        <h4>📊 Execution Log</h4>
+        <p>لاگ اجرای تست‌ها</p>
+      </div>
+      <div class="feature-card">
+        <h4>🐛 Bug Report</h4>
+        <p>گزارش خطاها</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8 -->
+  <section id="environment">
+    <h2>🛠️ نیازمندی‌های محیطی</h2>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>ابزار</th>
+          <th>کاربرد</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>JIRA</td>
+          <td>ثبت و پیگیری باگ</td>
+        </tr>
+        <tr>
+          <td>SQL Server</td>
+          <td>بررسی دیتابیس</td>
+        </tr>
+        <tr>
+          <td>Chrome</td>
+          <td>تست UI</td>
+        </tr>
+        <tr>
+          <td>دسترسی تسویه</td>
+          <td>تست End-to-End</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 9 -->
+  <section id="risks">
+    <h2>⚠️ ریسک‌ها</h2>
+    
+    <div class="info-box" style="background: rgba(255, 152, 0, 0.1); border-right-color: #ff9800;">
+      <h3>🚨 ریسک‌های شناسایی شده</h3>
+      <ul>
+        <li><strong>تست بعد از اجرا:</strong> احتمال باگ در Production</li>
+        <li><strong>عدم مستندات:</strong> اطلاعات شفاهی از برنامه‌نویس</li>
+        <li><strong>محدودیت Scope:</strong> تست فقط فرآیندی، نه کامل سیستم</li>
+        <li><strong>دسترسی محدود:</strong> عدم تست همه رده‌ها</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 10 -->
+  <section id="approvals">
+    <h2>✍️ تأییدیه‌ها</h2>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>نقش</th>
+          <th>نام</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>مدیر QA</td>
+          <td>سمانه میرمطلبی</td>
+        </tr>
+        <tr>
+          <td>مدیر محصول</td>
+          <td>علیرضا یعقوبی</td>
+        </tr>
+        <tr>
+          <td>تحلیلگر/مهندس QA</td>
+          <td>غزال حیدری پاکرو</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<!-- Back Button -->
+<button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+  ↑ بازگشت به بالا
+</button>
+
+</body>
+</html>
